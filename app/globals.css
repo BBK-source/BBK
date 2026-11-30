@@ -833,3 +833,18 @@ footer {
   .buddyPortalSpark { left: 33px; }
   .topActions { gap: 6px; }
 }
+
+/* Quick project access: BG-Irie-Electronic (QG-4703). */
+.projectExcelShortcut {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:35px;padding:7px 11px;white-space:nowrap;text-decoration:none;
+  border:1px solid #c7d7e7;border-radius:999px;background:#eef5fc;
+  color:#234967;font-size:12px;font-weight:700;transition:background .18s ease;
+}
+.projectExcelShortcut:hover {background:#dcecf9;}
+.projectExcelShortcut:focus-visible {outline:3px solid #789fbd;outline-offset:2px;}
+.projectExcelShortcutType {font-weight:500;font-size:11px;}
+@media(max-width:620px) {
+ .projectExcelShortcut {padding:5px 7px;font-size:10px;min-height:30px;}
+ .projectExcelShortcutType {display:none;}
+}
