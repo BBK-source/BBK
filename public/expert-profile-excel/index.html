@@ -167,7 +167,7 @@ function normalizeText(s){return decodeText(String(s||'').replace(/<br\s*\/?\s*>
 function cleanLine(s){return String(s||'').trim().replace(/^\|\s*/,'').replace(/\s*\|$/,'').replace(/\*\*/g,'').replace(/^>\s?/, '> ').replace(/^\s*[-*]\s+/,m=>m).trim();}
 function isSep(s){return /^\s*[|:\-\s]{3,}\s*$/.test(s)||/^\s*\|?\s*-{3,}/.test(s)&&!/[\p{L}\p{N}]/u.test(s);}
 function tidySection(s){let lines=normalizeText(s).split('\n').map(cleanLine);lines=lines.filter(x=>!isSep(x)&&!/^\s*(?:Experts[-－]|Book Now$|Project page:|Excel download:)/i.test(x));return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim().replace(/^[|\s\n]+|[|\s\n]+$/g,'');}
-function headerInfo(s){let raw=cleanLine(s).replace(/^[-*]\s+/,'').replace(/^\\(?=#)/,'');let m=raw.match(/^(#(?:\d{1,3}\.\d{1,3}[A-Za-z]{0,4})?)\s*[-–—]\s*(.+)$/);if(!m)return null;let remainder=m[2].split(/\s+[-–—]\s+(?=(?:✅|\[?Screened|Current\b|(?:x\s+)?Former\b|:白色的对勾:|:white_check_mark:))/i)[0];remainder=remainder.replace(/\s*(?:✅|✔|☑).*$/,'').replace(/^\*+|\*+$/g,'').trim();return {id:m[1],name:remainder,full:m[1]+' - '+remainder};}
+function headerInfo(s){let raw=cleanLine(s).replace(/^[-*]\s+/,'').replace(/^\\(?=#)/,'');let m=raw.match(/^(#(?:\d{1,3}\.\d{1,3}[A-Za-z]{0,4})?)\s*[-–—]\s*(.+)$/);if(!m)return null;let remainder=m[2].split(/\s+[-–—]\s+(?=(?:\[(?:US|EU|CN|KR|TW|JP|PH)\]|(?:中国語|韓国語|日本語)のみ|✅|✔|☑|\[?Screened|Current\b|(?:x\s+)?Former\b|:白色的对勾:|:white_check_mark:))/i)[0];remainder=remainder.replace(/\s*(?:✅|✔|☑).*$/,'').replace(/^\*+|\*+$/g,'').trim();return {id:m[1],name:remainder,full:m[1]+' - '+remainder};}
 function safeSheetName(text){
  let name=String(text||'').replace(/^[|\s]+|[|\s]+$/g,'').replace(/\s*[:：]\s*$/,'').trim()
    .replace(/\s*[:：]\s*/g,' - ').replace(/[\\\/\?\*\[\]]/g,'・').replace(/\s+/g,' ');
@@ -366,6 +366,10 @@ function findScreeningStart(lines,cutoff){
    if(isScreeningAnswer(lines[j]))return i;
    if(isScreeningQuestion(lines[j])&&++count>=2)return i;
   }
+  // Single screening Q with itemized rating answers (i., ii., iii.)
+  // still belongs in the Q&A column even if A: is omitted.
+  const items=lines.slice(i+1,Math.min(cutoff,i+30)).filter(x=>/^(?:i{1,3}|iv|v|vi{0,3}|ix|x)[.)]\s+/i.test(cleanLine(x))).length;
+  if(items>=2)return i;
  }
  return -1;
 }
