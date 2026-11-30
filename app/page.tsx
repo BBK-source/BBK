@@ -1513,6 +1513,14 @@ export default function Home() {
             <span className="buddyPortalLabel">{lang === "zh" ? "专家 → Excel" : lang === "ja" ? "Excel一覧へ" : lang === "ko" ? "Excel 목록" : "Expert → Excel"}</span>
             <span className="buddyPortalArrow" aria-hidden="true">↗</span>
           </a>
+          <a
+            className="projectExcelShortcut"
+            href="./expert-profile-excel/irie/"
+            title="BG-Irie-Electronic [QG-4703] 専用 Excel"
+            aria-label="BG-Irie-Electronic QG-4703 プロジェクト専用 Excel ツール"
+          >
+            <span>BG-Irie</span><span className="projectExcelShortcutType">Excel</span>
+          </a>
           <div className="languageSwitch" aria-label="Interface language">
             {LANGUAGES.map((item) => (
               <button key={item} className={lang === item ? "active" : ""} onClick={() => changeLanguage(item)}>
