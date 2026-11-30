@@ -592,7 +592,7 @@ function commitEditor({notify=true}={}){
  return true;
 }
 function openEdit(idx){
- if(editing>=0)commitEditor({notify:false}); // save expert A before opening expert B
+ if(editing>=0){commitEditor({notify:false});render();} // save A and refresh its list preview before opening B
  const e=entries[idx];if(!e)return;
  editing=idx;
  FIELDS.forEach(f=>{document.getElementById('edit_'+(f==='availability'?'avail':f)).value=e[f]||''});
